@@ -309,7 +309,14 @@
     };
 
     if (!canAnimate3D) {
-      if (animate && clamped !== prevIdx) playFlipSound();
+      if (animate && clamped !== prevIdx) {
+        playFlipSound();
+        if (nextSp?.singlePage || prevSp?.singlePage || nextSp?.single || prevSp?.single) {
+          flipBook.classList.remove('anim-single-next', 'anim-single-prev');
+          void flipBook.offsetWidth;
+          flipBook.classList.add(dir === 'next' ? 'anim-single-next' : 'anim-single-prev');
+        }
+      }
       finalize();
       return;
     }
@@ -513,6 +520,23 @@
       }
     }, 180);
   });
+
+  // Double-tap / double-click on any page to zoom full-screen (great for reading fine print on phones!)
+  let lastTapTime = 0;
+  flipRight.addEventListener('touchend', () => {
+    const now = Date.now();
+    if (now - lastTapTime < 280) {
+      const target = spreads[state.spreadIndex]?.right;
+      if (target?.src) {
+        $('lightbox-img').src = target.src;
+        $('lightbox-caption').textContent = target.label || '';
+        $('modal-lightbox').hidden = false;
+      }
+      lastTapTime = 0;
+    } else {
+      lastTapTime = now;
+    }
+  }, { passive: true });
 
   // Swipe / drag support on the open book
   let swipeStartX = null;
