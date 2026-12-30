@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sách điện tử bài Dự thi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="theme-dark-stage">
+
+  <!-- ===================== STAGE 1: 3D GIFT BOX ===================== -->
+  <section id="stage-box" class="stage stage-box active" aria-label="Hộp đựng sách 60 năm Thanh tra CAND">
+    <div class="box-bg-ornament"></div>
+
+    <header class="box-topbar">
+      <div class="brand-badge">
+        <span class="brand-star">★</span>
+        <span>CÔNG AN TỈNH CÀ MAU • THANH TRA (PX05)</span>
+      </div>
+      <div class="box-top-actions">
+        <button class="btn-gold-ghost" id="btn-show-usb" title="Xem hộp USB kỷ niệm 60 năm">Hộp USB</button>
+        <button class="btn-gold-ghost" id="btn-show-bookmark" title="Xem thẻ Bookmark">Thẻ Bookmark</button>
+        <button class="btn-gold-ghost" id="btn-show-cover-3d" title="Xem bìa sách A4">Bìa sách 3D</button>
+        <button class="btn-gold-solid" id="btn-skip-to-book">Đọc sách ngay →</button>
+      </div>
+    </header>
+
+    <main class="box-stage-main">
+      <div class="box-intro-caption" id="box-caption">
+        <div class="eyebrow">BÀI DỰ THI CUỘC THI VIẾT • 28/5/1967 – 28/5/2027</div>
+        <h1>60 Năm Ngày Truyền Thống<br><span>Lực Lượng Thanh Tra Công An Nhân Dân</span></h1>
+        <p id="box-hint">Chạm vào <strong>khóa hình thoi</strong> hoặc nhấn <strong>Mở hộp sách</strong> để khám phá ấn phẩm</p>
+      </div>
+
+      <div class="box-viewport">
+        <div class="gift-box" id="gift-box">
+          <!-- Inside Center Tray -->
+          <div class="box-tray">
+            <img src="assets/design/box_inner_tray.jpg" alt="Khay lót giữa hộp 60 năm Thanh tra CAND" class="tray-bg" />
+            <div class="tray-book-slot" id="tray-book-slot" title="Nhấn để mở sách điện tử">
+              <div class="book-3d-mini">
+                <div class="book-3d-spine">
+                  <img src="assets/design/book_spine.jpg" alt="Gáy sách" />
+                </div>
+                <div class="book-3d-front">
+                  <img src="assets/design/book_cover_front.jpg" alt="Bìa trước sách A4" />
+                  <div class="book-sheen"></div>
+                </div>
+                <div class="book-3d-pages"></div>
+              </div>
+              <span class="tray-cta-pill">Mở đọc sách nguyên bản</span>
+            </div>
+          </div>
+
+          <!-- Left Wing (Outer + Inner) -->
+          <div class="box-wing box-wing-left" id="wing-left">
+            <div class="wing-face wing-outer">
+              <img src="assets/design/box_flap_left_outer.jpg" alt="Mặt ngoài cánh trái hộp" />
+              <div class="wing-seam-shadow left"></div>
+            </div>
+            <div class="wing-face wing-inner">
+              <img src="assets/design/box_wing_left.jpg" alt="Mặt trong cánh trái — Mốc lịch sử 1967-2027" />
+            </div>
+          </div>
+
+          <!-- Right Wing (Outer + Inner) -->
+          <div class="box-wing box-wing-right" id="wing-right">
+            <div class="wing-face wing-outer">
+              <img src="assets/design/box_flap_right_outer.jpg" alt="Mặt ngoài cánh phải hộp" />
+              <div class="wing-seam-shadow right"></div>
+            </div>
+            <div class="wing-face wing-inner">
+              <img src="assets/design/box_wing_right.jpg" alt="Mặt trong cánh phải — Công nghệ sử dụng" />
+            </div>
+          </div>
+
+          <!-- Crimson Diamond Clasp -->
+          <button class="box-clasp" id="btn-clasp" aria-label="Mở hộp sách">
+            <img src="assets/design/box_clasp.png" alt="Nắp khóa hình thoi đỏ đô" />
+          </button>
+        </div>
+      </div>
+
+      <div class="box-controls">
+        <button class="btn-emerald-gold" id="btn-toggle-box">
+          <span class="icon">✦</span>
+          <span id="btn-toggle-box-label">Mở hộp sách</span>
+        </button>
+        <button class="btn-gold-outline" id="btn-open-reader">
+          <span id="btn-open-reader-label">Bắt đầu đọc sách (127 trang nguyên bản)</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="box-footer">
+      <span>Bộ thiết kế đồng bộ: Hộp 25×34×5 cm • Bìa sách cứng A4 • Hộp USB • Thẻ Bookmark • 127 trang sách điện tử nguyên bản</span>
+    </footer>
+  </section>
+
+  <!-- ===================== STAGE 2: EXACT ORIGINAL E-BOOK READER ===================== -->
+  <section id="stage-reader" class="stage stage-reader" aria-label="Trình đọc sách điện tử nguyên bản">
+    <header class="reader-header">
+      <div class="rh-left">
+        <button class="icon-btn" id="btn-back-box" title="Quay lại hộp sách">
+          <span>◂</span><span class="btn-label">Hộp sách</span>
+        </button>
+        <button class="icon-btn" id="btn-toggle-toc" title="Chuyển nhanh tới trang / Mục lục">
+          <span>☰</span><span class="btn-label">Trang</span>
+        </button>
+      </div>
+
+      <div class="rh-center">
+        <div class="rh-title" id="reader-current-title">Bìa trước — 60 Năm Thanh Tra CAND</div>
+        <div class="rh-progress-bar"><div class="rh-progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <div class="rh-right">
+        <button class="icon-btn" id="btn-mode-toggle" title="Chuyển giữa Lật trang 2 mặt và Cuộn dọc">
+          <span id="mode-icon">📜</span><span class="btn-label" id="mode-label">Cuộn dọc</span>
+        </button>
+        <button class="icon-btn" id="btn-open-search" title="Tìm kiếm toàn văn (Ctrl+K)">
+          <span>🔍</span><span class="btn-label">Tìm</span>
+        </button>
+        <button class="icon-btn" id="btn-open-qr" title="Thư viện mã QR WebAR & đa phương tiện">
+          <span>▣</span><span class="btn-label">QR</span>
+        </button>
+        <button class="icon-btn" id="btn-open-gallery" title="Thư viện hình ảnh">
+          <span>◫</span><span class="btn-label">Ảnh</span>
+        </button>
+        <button class="icon-btn" id="btn-save-bookmark" title="Đánh dấu trang đang đọc">
+          <span>🔖</span>
+        </button>
+        <button class="icon-btn" id="btn-sound-toggle" title="Bật/tắt âm thanh lật trang">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar Drawer: Quick Page Jump + Thumbnails -->
+    <aside class="toc-drawer" id="toc-drawer" aria-label="Điều hướng trang sách">
+      <div class="toc-head">
+        <div class="toc-brand">
+          <img src="assets/design/book_cover_front.jpg" alt="Bìa sách" />
+          <div>
+            <strong>ĐIỀU HƯỚNG SÁCH</strong>
+            <small id="toc-subtitle">127 trang nguyên bản</small>
+          </div>
+        </div>
+        <button class="toc-close" id="btn-close-toc" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="toc-jump-box">
+        <label for="jump-page-input">Đi tới trang số:</label>
+        <div class="toc-jump-row">
+          <input type="number" id="jump-page-input" min="1" max="127" placeholder="1 – 127" />
+          <button id="btn-jump-page" class="btn-gold-solid small">Mở</button>
+        </div>
+      </div>
+
+      <div class="toc-saved-bm" id="toc-saved-bm" hidden></div>
+
+      <div class="toc-section-label">Các phần bìa &amp; lót</div>
+      <div class="toc-quick-links">
+        <button data-spread="0">Bìa trước A4</button>
+        <button data-spread="1">Tờ lót đầu sách</button>
+        <button data-page="1">Trang 1 (Mở đầu)</button>
+        <button data-endpaper-back="1">Tờ lót cuối sách</button>
+        <button data-cover-back="1">Bìa sau A4</button>
+      </div>
+
+      <div class="toc-section-label">Chọn nhanh trang (nhấp để mở)</div>
+      <div class="toc-page-grid" id="toc-page-grid"></div>
+    </aside>
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+    <!-- Flipbook Spread Mode (DEFAULT) -->
+    <main class="reader-flip-container" id="reader-flip">
+      <div class="flip-stage">
+        <button class="flip-nav flip-prev" id="btn-flip-prev" aria-label="Trang trước" title="Trang trước (←)">‹</button>
+
+        <div class="flip-book-3d-wrap" id="flip-book-wrap">
+          <div class="book-edge-stack left" id="edge-stack-left"></div>
+          <div class="flip-book" id="flip-book">
+            <div class="flip-page exact-page" id="flip-page-left"></div>
+            <div class="flip-spine" id="flip-spine"></div>
+            <div class="flip-page exact-page" id="flip-page-right"></div>
+            <div class="flip-cast-shadow" id="flip-cast-shadow"></div>
+            <!-- 3D turning leaf injected/animated here -->
+            <div class="flip-leaf" id="flip-leaf" hidden>
+              <div class="leaf-face leaf-front" id="leaf-front"></div>
+              <div class="leaf-face leaf-back" id="leaf-back"></div>
+              <div class="leaf-glare" id="leaf-glare"></div>
+            </div>
+          </div>
+          <div class="book-edge-stack right" id="edge-stack-right"></div>
+        </div>
+
+        <button class="flip-nav flip-next" id="btn-flip-next" aria-label="Trang sau" title="Trang sau (→)">›</button>
+      </div>
+
+      <div class="flip-bottom-bar">
+        <span id="flip-page-indicator">Bìa trước</span>
+        <input type="range" id="flip-scrubber" min="0" max="1" value="0" />
+        <button class="btn-gold-ghost small" id="btn-zoom-spread" title="Phóng to trang đang xem">Phóng to</button>
+      </div>
+    </main>
+
+    <!-- Continuous Vertical Scroll Mode (Exact Pages) -->
+    <main class="reader-scroll-container" id="reader-scroll" hidden>
+      <div class="exact-scroll-stack" id="exact-scroll-stack"></div>
+    </main>
+
+    <!-- Floating Bookmark Return Tab -->
+    <button class="floating-bookmark-tab" id="floating-bm" hidden title="Quay lại trang đã đánh dấu">
+      <img src="assets/design/bookmark_front.jpg" alt="Bookmark" />
+      <span id="floating-bm-label">Mở dấu trang</span>
+    </button>
+  </section>
+
+  <!-- ===================== MODALS ===================== -->
+  <div class="modal" id="modal-search" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>🔍 Tìm kiếm nội dung trong sách</h3>
+        <button class="modal-close" data-close="modal-search">✕</button>
+      </div>
+      <div class="search-input-wrap">
+        <input type="search" id="search-input" placeholder="Nhập từ khóa (vd: Anh hùng, Cà Mau, 28/5/1967, Nghị quyết 32...)" autocomplete="off" />
+      </div>
+      <div class="search-meta" id="search-meta">Nhập ít nhất 2 ký tự để tra cứu nhanh nội dung bài dự thi.</div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-gallery" hidden>
+    <div class="modal-card modal-xl">
+      <div class="modal-head">
+        <h3>◫ Thư viện hình ảnh tư liệu trong bài dự thi</h3>
+        <button class="modal-close" data-close="modal-gallery">✕</button>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-qr" hidden>
+    <div class="modal-card modal-xl">
+      <div class="modal-head">
+        <h3>▣ Thư viện mã QR WebAR &amp; Đa phương tiện</h3>
+        <button class="modal-close" data-close="modal-qr">✕</button>
+      </div>
+      <p class="modal-sub">Quét trực tiếp mã QR bằng điện thoại để truy cập tư liệu phỏng vấn, mô hình 3D WebAR và nguồn chính thống được tích hợp trong bài dự thi.</p>
+      <div class="qr-grid" id="qr-grid"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-showcase" hidden>
+    <div class="modal-card modal-wide showcase-card">
+      <div class="modal-head">
+        <h3 id="showcase-title">Ấn phẩm đồng bộ</h3>
+        <button class="modal-close" data-close="modal-showcase">✕</button>
+      </div>
+      <div class="showcase-body" id="showcase-body"></div>
+    </div>
+  </div>
+
+  <div class="modal lightbox" id="modal-lightbox" hidden>
+    <button class="lightbox-close" data-close="modal-lightbox">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data/pages_manifest.js"></script>
+  <script src="data/book_content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
