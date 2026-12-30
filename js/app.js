@@ -105,60 +105,109 @@
     toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
   };
 
-  // ==================== BUILD EXACT SPREADS ====================
-  // [0]: Front cover (single)
-  // [1]: Front endpaper (L | R)
-  // [2..]: Original Word/PDF pages paired (1|2, 3|4, ..., 127|blank)
-  // [n-2]: Back endpaper (L | R)
-  // [n-1]: Back cover (single)
-  const spreads = [];
-  const pageToSpread = {};
+  // ==================== BUILD RESPONSIVE SPREADS ====================
+  const isSingleViewport = () =>
+    window.innerWidth <= 860 || window.innerHeight > window.innerWidth * 1.05;
 
-  spreads.push({
-    label: 'Bìa trước A4',
-    single: true,
-    coverBg: true,
-    right: { src: 'assets/design/book_cover_front.jpg', label: 'Bìa trước A4' },
-  });
-  spreads.push({
-    label: 'Tờ lót đầu sách',
-    coverBg: true,
-    left: { src: 'assets/design/endpaper_front_left.jpg', label: 'Tờ lót đầu sách (trái)' },
-    right: { src: 'assets/design/endpaper_front_right.jpg', label: 'Tờ lót đầu sách (phải)' },
-  });
+  let isSingleMode = isSingleViewport();
+  let spreads = [];
+  let pageToSpread = {};
+  let backEndpaperIdx = 0;
+  let backCoverIdx = 0;
 
-  for (let i = 0; i < TOTAL_PAGES; i += 2) {
-    const p1 = i + 1;
-    const p2 = i + 2 <= TOTAL_PAGES ? i + 2 : null;
-    const spIdx = spreads.length;
-    pageToSpread[p1] = spIdx;
-    if (p2) pageToSpread[p2] = spIdx;
+  const buildSpreads = (singleMode) => {
+    isSingleMode = singleMode;
+    spreads = [];
+    pageToSpread = {};
+
     spreads.push({
-      label: p2 ? `Trang ${p1}–${p2} / ${TOTAL_PAGES}` : `Trang ${p1} / ${TOTAL_PAGES}`,
-      pageStart: p1,
-      left: { src: PAGES[i], label: `Trang ${p1} / ${TOTAL_PAGES}`, pageNum: p1 },
-      right: p2
-        ? { src: PAGES[i + 1], label: `Trang ${p2} / ${TOTAL_PAGES}`, pageNum: p2 }
-        : { blank: true, label: '' },
+      label: 'Bìa trước A4',
+      single: true,
+      coverBg: true,
+      right: { src: 'assets/design/book_cover_front.jpg', label: 'Bìa trước A4' },
     });
-  }
 
-  const backEndpaperIdx = spreads.length;
-  spreads.push({
-    label: 'Tờ lót cuối sách',
-    coverBg: true,
-    left: { src: 'assets/design/endpaper_back_left.jpg', label: 'Tờ lót cuối sách (trái)' },
-    right: { src: 'assets/design/endpaper_back_right.jpg', label: 'Tờ lót cuối sách (phải)' },
-  });
-  const backCoverIdx = spreads.length;
-  spreads.push({
-    label: 'Bìa sau A4',
-    single: true,
-    coverBg: true,
-    right: { src: 'assets/design/book_cover_back.jpg', label: 'Bìa sau A4' },
-  });
+    if (singleMode) {
+      // Portrait / phone: TRUE 1-page-at-a-time (never skip any page!)
+      spreads.push({
+        label: 'Tờ lót đầu (trái)',
+        singlePage: true,
+        coverBg: true,
+        right: { src: 'assets/design/endpaper_front_left.jpg', label: 'Tờ lót đầu sách (trái)' },
+      });
+      spreads.push({
+        label: 'Tờ lót đầu (phải)',
+        singlePage: true,
+        coverBg: true,
+        right: { src: 'assets/design/endpaper_front_right.jpg', label: 'Tờ lót đầu sách (phải)' },
+      });
+      for (let i = 0; i < TOTAL_PAGES; i++) {
+        const p = i + 1;
+        pageToSpread[p] = spreads.length;
+        spreads.push({
+          label: `Trang ${p} / ${TOTAL_PAGES}`,
+          pageStart: p,
+          singlePage: true,
+          right: { src: PAGES[i], label: `Trang ${p} / ${TOTAL_PAGES}`, pageNum: p },
+        });
+      }
+      backEndpaperIdx = spreads.length;
+      spreads.push({
+        label: 'Tờ lót cuối (trái)',
+        singlePage: true,
+        coverBg: true,
+        right: { src: 'assets/design/endpaper_back_left.jpg', label: 'Tờ lót cuối sách (trái)' },
+      });
+      spreads.push({
+        label: 'Tờ lót cuối (phải)',
+        singlePage: true,
+        coverBg: true,
+        right: { src: 'assets/design/endpaper_back_right.jpg', label: 'Tờ lót cuối sách (phải)' },
+      });
+    } else {
+      // Desktop / landscape: 2-page open book spreads
+      spreads.push({
+        label: 'Tờ lót đầu sách',
+        coverBg: true,
+        left: { src: 'assets/design/endpaper_front_left.jpg', label: 'Tờ lót đầu sách (trái)' },
+        right: { src: 'assets/design/endpaper_front_right.jpg', label: 'Tờ lót đầu sách (phải)' },
+      });
+      for (let i = 0; i < TOTAL_PAGES; i += 2) {
+        const p1 = i + 1;
+        const p2 = i + 2 <= TOTAL_PAGES ? i + 2 : null;
+        const spIdx = spreads.length;
+        pageToSpread[p1] = spIdx;
+        if (p2) pageToSpread[p2] = spIdx;
+        spreads.push({
+          label: p2 ? `Trang ${p1}–${p2} / ${TOTAL_PAGES}` : `Trang ${p1} / ${TOTAL_PAGES}`,
+          pageStart: p1,
+          left: { src: PAGES[i], label: `Trang ${p1} / ${TOTAL_PAGES}`, pageNum: p1 },
+          right: p2
+            ? { src: PAGES[i + 1], label: `Trang ${p2} / ${TOTAL_PAGES}`, pageNum: p2 }
+            : { blank: true, label: '' },
+        });
+      }
+      backEndpaperIdx = spreads.length;
+      spreads.push({
+        label: 'Tờ lót cuối sách',
+        coverBg: true,
+        left: { src: 'assets/design/endpaper_back_left.jpg', label: 'Tờ lót cuối sách (trái)' },
+        right: { src: 'assets/design/endpaper_back_right.jpg', label: 'Tờ lót cuối sách (phải)' },
+      });
+    }
 
-  flipScrubber.max = String(spreads.length - 1);
+    backCoverIdx = spreads.length;
+    spreads.push({
+      label: 'Bìa sau A4',
+      single: true,
+      coverBg: true,
+      right: { src: 'assets/design/book_cover_back.jpg', label: 'Bìa sau A4' },
+    });
+
+    flipScrubber.max = String(spreads.length - 1);
+  };
+
+  buildSpreads(isSingleMode);
   $('toc-subtitle').textContent = `${TOTAL_PAGES} trang nguyên bản`;
   $('jump-page-input').max = String(TOTAL_PAGES);
   $('jump-page-input').placeholder = `1 – ${TOTAL_PAGES}`;
@@ -192,7 +241,7 @@
     const edgeR = $('edge-stack-right');
     if (!edgeL || !edgeR) return;
     const sp = spreads[idx];
-    if (sp?.single) {
+    if (sp?.single || sp?.singlePage) {
       edgeL.classList.add('hidden-edge');
       edgeR.classList.add('hidden-edge');
       return;
@@ -229,12 +278,14 @@
       Math.abs(clamped - prevIdx) === 1 &&
       prevSp && nextSp &&
       !prevSp.single && !nextSp.single &&
+      !prevSp.singlePage && !nextSp.singlePage &&
       !state.isFlipping;
 
     const finalize = () => {
       state.spreadIndex = clamped;
       flipBook.classList.toggle('single-cover', !!nextSp.single);
-      setPageSide(flipLeft, nextSp.single ? null : nextSp.left, nextSp.coverBg);
+      flipBook.classList.toggle('single-mode', !!nextSp.singlePage);
+      setPageSide(flipLeft, (nextSp.single || nextSp.singlePage) ? null : nextSp.left, nextSp.coverBg);
       setPageSide(flipRight, nextSp.right, nextSp.coverBg);
       updateEdgeThickness(clamped);
 
@@ -428,12 +479,39 @@
   $('btn-flip-next').addEventListener('click', () => renderSpread(state.spreadIndex + 1, true));
   flipScrubber.addEventListener('input', (e) => renderSpread(Number(e.target.value), false));
 
-  // Click left/right page to turn in 3D
+  // Click left/right page to turn in 3D (single-page mode: tap left 35% = back, right 65% = next)
   flipLeft.addEventListener('click', () => {
     if (state.spreadIndex > 0) renderSpread(state.spreadIndex - 1, true);
   });
-  flipRight.addEventListener('click', () => {
+  flipRight.addEventListener('click', (e) => {
+    const sp = spreads[state.spreadIndex];
+    if (sp?.singlePage && typeof flipRight.getBoundingClientRect === 'function') {
+      const rect = flipRight.getBoundingClientRect();
+      if (rect.width > 0 && (e.clientX - rect.left) < rect.width * 0.35) {
+        if (state.spreadIndex > 0) renderSpread(state.spreadIndex - 1, true);
+        return;
+      }
+    }
     if (state.spreadIndex < spreads.length - 1) renderSpread(state.spreadIndex + 1, true);
+  });
+
+  // Auto-switch between 1-page (portrait/phone) & 2-page (landscape/desktop) on rotation/resize
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const wantSingle = isSingleViewport();
+      if (wantSingle !== isSingleMode) {
+        const curPage = spreads[state.spreadIndex]?.pageStart;
+        const wasCover = state.spreadIndex === 0;
+        const wasBack = state.spreadIndex === backCoverIdx;
+        buildSpreads(wantSingle);
+        if (wasCover) renderSpread(0, false);
+        else if (wasBack) renderSpread(backCoverIdx, false);
+        else if (curPage && pageToSpread[curPage] !== undefined) renderSpread(pageToSpread[curPage], false);
+        else renderSpread(Math.min(state.spreadIndex, spreads.length - 1), false);
+      }
+    }, 180);
   });
 
   // Swipe / drag support on the open book
